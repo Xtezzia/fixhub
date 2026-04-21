@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detalle del Auto</title>
+</head>
+<body>
+
+<h1>Detalle del vehículo</h1>
+
+<h2>{{ auto[1] }}</h2>
+
+<p><strong>Teléfono:</strong> {{ auto[2] }}</p>
+<p><strong>Auto:</strong> {{ auto[3] }}</p>
+<p><strong>Placas:</strong> {{ auto[4] }}</p>
+<p><strong>Descripción:</strong> {{ auto[5] }}</p>
+<p><strong>Estado:</strong> {{ auto[6] }}</p>
+
+<h3>Progreso del trabajo</h3>
+
+<div style="width: 100%; background: #ddd; border-radius: 10px;">
+    <div style="
+        width: {{ auto [7] }}%;
+        background: green;
+        color: white; 
+        padding: 5px; 
+        border-radius: 10px; 
+        text-align: center;">
+        
+        {{ auto [7] }}%
+    </div>
+</div>
+
+<form method="POST" action="/actualizar_progreso/{{ auto[0] }}">
+    <button name="progreso" value="25">Desarme</button>
+    <button name="progreso" value="50">Hojalatería</button>
+    <button name="progreso" value="75">Pintura</button>
+    <button name="progreso" value="100">Terminado</button>
+</form>
+
+<hr>
+
+<h2>Fotos del proceso</h2>
+
+{% for foto in fotos %}
+    <img src="/{{ foto[2] }}" width="300" style="margin:10px;">
+{% endfor %}
+
+<hr>
+
+<a href="/">⬅ Volver</a>
+
+</body>
+</html>

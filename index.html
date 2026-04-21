@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FixHub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0A1F44, #000);
+            color: white;
+        }
+
+        header {
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        form input {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            background: #FFC107;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff9800;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin: 0;
+        }
+
+        .estado {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #333;
+            border-radius: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            text-align: center;
+            font-size: 12px;
+            line-height: 20px;
+            font-weight: bold;
+        }
+
+        .fotos img {
+            width: 70px;
+            border-radius: 10px;
+            margin: 3px;
+        }
+
+        .acciones a {
+            display: inline-block;
+            margin-top: 10px;
+            margin-right: 10px;
+            text-decoration: none;
+            color: #FFC107;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>FixHub 🚗</div>
+    <div style="font-size:14px; opacity:0.7;">Gestión de Taller</div>
+</header>
+
+<div class="container">
+
+    <h2>Registrar vehículo</h2>
+
+    <form method="POST" action="/agregar">
+        <input name="cliente" placeholder="Cliente">
+        <input name="telefono" placeholder="Teléfono">
+        <input name="auto" placeholder="Auto">
+        <input name="placas" placeholder="Placas">
+        <input name="descripcion" placeholder="Descripción">
+        <button type="submit">Agregar</button>
+    </form>
+
+    <h2>Vehículos en taller</h2>
+
+    <div class="cards">
+
+    {% for auto in autos %}
+        <div class="card">
+
+            <h3>{{ auto[1] }}</h3>
+            <div class="estado">{{ auto[3] }} • {{ auto[6] }}</div>
+
+            <!-- PROGRESO DINÁMICO -->
+            <div class="progress-bar">
+                <div class="progress"
+                     style="
+                     width: {{ auto[7] }}%;
+                     background:
+                     {% if auto[7] < 30 %}
+                        #ff5252
+                     {% elif auto[7] < 70 %}
+                        #FFC107
+                     {% else %}
+                        #00C853
+                     {% endif %}
+                     ;">
+                    {{ auto[7] }}%
+                </div>
+            </div>
+
+            <!-- FOTOS -->
+            <div class="fotos">
+                {% for foto in fotos %}
+                    {% if foto[1] == auto[0] %}
+                        <img src="{{ foto[2] }}">
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- SUBIR -->
+            <form action="/subir_foto/{{ auto[0] }}" method="POST" enctype="multipart/form-data">
+                <input type="file" name="foto">
+                <button type="submit">Subir</button>
+            </form>
+
+            <!-- ACCIONES -->
+            <div class="acciones">
+                <a href="/auto/{{ auto[0] }}">🔍 Detalle</a>
+                <a href="/cliente/{{ auto[8] }}" target="_blank">🔐 Cliente</a>
+            </div>
+
+        </div>
+    {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
